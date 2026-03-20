@@ -49,13 +49,13 @@ export default function EventInputPanel({ onLoad }: EventInputPanelProps) {
     <div className="panel h-full flex flex-col">
       <div className="px-4 py-3 border-b" style={{ borderColor: 'var(--border)' }}>
         <div className="flex items-center gap-2">
-          <div className="w-1.5 h-1.5 rounded-full pulse-dot" style={{ background: 'var(--accent-cyan)' }} />
-          <span className="font-display font-700 tracking-wider text-xs uppercase" style={{ color: 'var(--accent-cyan)', letterSpacing: '0.1em' }}>
+          <div className="w-2 h-2 rounded-full pulse-dot" style={{ background: 'var(--accent-cyan)' }} />
+          <span className="font-display font-700 tracking-wider uppercase" style={{ color: 'var(--accent-cyan)', letterSpacing: '0.1em', fontSize: '13px' }}>
             Event Input
           </span>
         </div>
-        <p className="text-xs mt-1" style={{ color: 'var(--text-muted)' }}>
-          Paste a delegate/undelegate JSON event
+        <p className="mt-1" style={{ color: 'var(--text-muted)', fontSize: '12px' }}>
+          Paste a delegate / undelegate JSON event
         </p>
       </div>
 
@@ -63,33 +63,34 @@ export default function EventInputPanel({ onLoad }: EventInputPanelProps) {
         <textarea
           value={raw}
           onChange={e => setRaw(e.target.value)}
-          className="flex-1 w-full resize-none rounded text-xs p-3 outline-none focus:ring-1"
+          className="flex-1 w-full resize-none rounded outline-none focus:ring-1 p-3"
           style={{
             background: 'var(--bg-deep)',
             border: '1px solid var(--border)',
             color: 'var(--text-secondary)',
             fontFamily: 'JetBrains Mono, monospace',
-            fontSize: '11px',
-            lineHeight: '1.6',
+            fontSize: '12px',
+            lineHeight: '1.65',
             minHeight: 0,
           }}
           spellCheck={false}
         />
 
         {error && (
-          <div className="text-xs px-3 py-2 rounded" style={{ background: 'rgba(255,59,92,0.1)', border: '1px solid rgba(255,59,92,0.3)', color: 'var(--accent-red)' }}>
+          <div className="px-3 py-2 rounded" style={{ background: 'rgba(255,59,92,0.1)', border: '1px solid rgba(255,59,92,0.3)', color: 'var(--accent-red)', fontSize: '13px' }}>
             ⚠ {error}
           </div>
         )}
 
         <button
           onClick={handleLoad}
-          className="w-full py-2.5 rounded font-display font-600 text-xs uppercase tracking-widest transition-all duration-150 hover:opacity-90 active:scale-[0.98]"
+          className="w-full py-3 rounded font-display font-600 uppercase tracking-widest transition-all duration-150 hover:opacity-90 active:scale-[0.98]"
           style={{
             background: 'linear-gradient(135deg, #004466, #006688)',
             border: '1px solid var(--accent-cyan)',
             color: 'var(--accent-cyan)',
             letterSpacing: '0.12em',
+            fontSize: '13px',
           }}
         >
           → Load &amp; Analyze

@@ -32,9 +32,9 @@ export default function CandleChart({ bars, eventTime, eventPrice, action, windo
         height: el.clientHeight,
         layout: {
           background: { type: ColorType.Solid, color: BG },
-          textColor: '#4e6a8a',
+          textColor: '#5a7a9a',
           fontFamily: 'Trebuchet MS, sans-serif',
-          fontSize: 12,
+          fontSize: 13,
         },
         grid: {
           vertLines: { color: '#1c2537', style: LineStyle.Solid },
@@ -47,12 +47,11 @@ export default function CandleChart({ bars, eventTime, eventPrice, action, windo
         },
         rightPriceScale: {
           borderColor: '#1c2537',
-          textColor: '#4e6a8a',
+          textColor: '#5a7a9a',
           scaleMargins: { top: 0.06, bottom: 0.20 },
         },
         timeScale: {
           borderColor: '#1c2537',
-          textColor: '#4e6a8a',
           timeVisible: true,
           secondsVisible: false,
           rightOffset: 10,
@@ -62,7 +61,7 @@ export default function CandleChart({ bars, eventTime, eventPrice, action, windo
         handleScroll: true,
       })
 
-      // Layer 1: dashed cyan line with circle dots at every bar
+      // Layer 1: dashed teal line with circle dots
       const lineSeries = chart.addLineSeries({
         color: '#26a69a',
         lineWidth: 1,
@@ -81,12 +80,12 @@ export default function CandleChart({ bars, eventTime, eventPrice, action, windo
 
       // Layer 2: candlestick — transparent on zero-vol bars
       const candleSeries = chart.addCandlestickSeries({
-        upColor: '#26a69a',
-        downColor: '#ef5350',
-        borderUpColor: '#26a69a',
+        upColor:         '#26a69a',
+        downColor:       '#ef5350',
+        borderUpColor:   '#26a69a',
         borderDownColor: '#ef5350',
-        wickUpColor: '#26a69a',
-        wickDownColor: '#ef5350',
+        wickUpColor:     '#26a69a',
+        wickDownColor:   '#ef5350',
         lastValueVisible: true,
         priceLineVisible: false,
       })
@@ -117,7 +116,7 @@ export default function CandleChart({ bars, eventTime, eventPrice, action, windo
         }))
       )
 
-      // Layer 4: event price line
+      // Layer 4: event price dashed line
       const eventColor = action === 'UNDELEGATE' ? '#ef5350' : '#26a69a'
       candleSeries.createPriceLine({
         price: eventPrice,
@@ -138,7 +137,6 @@ export default function CandleChart({ bars, eventTime, eventPrice, action, windo
         size: 2,
       }])
 
-      // Crosshair subscription
       chart.subscribeCrosshairMove((param: any) => {
         if (!param.point || !param.time || !param.seriesData) { setHovered(null); return }
         const candle = param.seriesData.get(candleSeries)
@@ -170,28 +168,34 @@ export default function CandleChart({ bars, eventTime, eventPrice, action, windo
 
   return (
     <div className="relative w-full h-full" style={{ background: '#131722' }}>
+      {/* OHLCV legend — bigger font */}
       <div
-        className="absolute top-2 left-3 z-10 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs pointer-events-none select-none"
-        style={{ fontFamily: 'Trebuchet MS, sans-serif' }}
+        className="absolute top-3 left-4 z-10 flex flex-wrap items-center gap-x-4 gap-y-1 pointer-events-none select-none"
+        style={{ fontFamily: 'Trebuchet MS, sans-serif', fontSize: '13px' }}
       >
-        <span style={{ color: '#26a69a', fontWeight: 600 }}>ω</span>
-        <span style={{ color: '#4e6a8a' }}>· 1 · Bittensor</span>
+        <span style={{ color: '#26a69a', fontWeight: 700 }}>ω</span>
+        <span style={{ color: '#5a7a9a' }}>· 1 · Bittensor</span>
         <span style={{ color: '#1c2f47' }}>│</span>
+
         {hovered ? (
           <>
-            <span style={{ color: '#4e6a8a' }}>O</span>
-            <span style={{ color: hasVol ? (isUp ? '#26a69a' : '#ef5350') : '#4e6a8a' }}>{hovered.open.toFixed(6)}</span>
-            <span style={{ color: '#4e6a8a' }}>H</span>
+            <span style={{ color: '#5a7a9a' }}>O</span>
+            <span style={{ color: hasVol ? (isUp ? '#26a69a' : '#ef5350') : '#5a7a9a' }}>
+              {hovered.open.toFixed(6)}
+            </span>
+            <span style={{ color: '#5a7a9a' }}>H</span>
             <span style={{ color: '#26a69a' }}>{hovered.high.toFixed(6)}</span>
-            <span style={{ color: '#4e6a8a' }}>L</span>
+            <span style={{ color: '#5a7a9a' }}>L</span>
             <span style={{ color: '#ef5350' }}>{hovered.low.toFixed(6)}</span>
-            <span style={{ color: '#4e6a8a' }}>C</span>
+            <span style={{ color: '#5a7a9a' }}>C</span>
             <span style={{ color: isUp ? '#26a69a' : '#ef5350' }}>{hovered.close.toFixed(6)}</span>
-            <span style={{ color: isUp ? '#26a69a' : '#ef5350' }}>{isUp ? '+' : ''}{pct.toFixed(4)}%</span>
+            <span style={{ color: isUp ? '#26a69a' : '#ef5350' }}>
+              {isUp ? '+' : ''}{pct.toFixed(4)}%
+            </span>
             {hasVol && (
               <>
                 <span style={{ color: '#1c2f47' }}>│</span>
-                <span style={{ color: '#4e6a8a' }}>Vol</span>
+                <span style={{ color: '#5a7a9a' }}>Vol</span>
                 <span style={{ color: '#4a90c4' }}>{hovered.volume.toFixed(4)}</span>
               </>
             )}
